@@ -51,14 +51,20 @@ class GCloudStorageConnector(BaseConnector):
         if parameter is not None:
             try:
                 if not float(parameter).is_integer():
-                    return action_result.set_status(phantom.APP_ERROR, VALID_INTEGER_MESSAGE.format(key=key)), None
+                    return action_result.set_status(
+                        phantom.APP_ERROR, VALID_INTEGER_MESSAGE.format(key=key)
+                    ), None
 
                 parameter = int(parameter)
             except:
-                return action_result.set_status(phantom.APP_ERROR, VALID_INTEGER_MESSAGE.format(key=key)), None
+                return action_result.set_status(
+                    phantom.APP_ERROR, VALID_INTEGER_MESSAGE.format(key=key)
+                ), None
 
             if parameter < 0:
-                return action_result.set_status(phantom.APP_ERROR, NON_NEGATIVE_INTEGER_MESSAGE.format(key=key)), None
+                return action_result.set_status(
+                    phantom.APP_ERROR, NON_NEGATIVE_INTEGER_MESSAGE.format(key=key)
+                ), None
 
         return phantom.APP_SUCCESS, parameter
 
@@ -100,7 +106,8 @@ class GCloudStorageConnector(BaseConnector):
             service_account_json = json.loads(config["key_json"])
         except json.decoder.JSONDecodeError:
             return action_result.set_status(
-                phantom.APP_ERROR, "Please provide a valid value in 'service account json' asset configuration parameter"
+                phantom.APP_ERROR,
+                "Please provide a valid value in 'service account json' asset configuration parameter",
             )
 
         try:
@@ -108,11 +115,15 @@ class GCloudStorageConnector(BaseConnector):
                 service_account_json, scopes=["https://www.googleapis.com/auth/cloud-platform"]
             )
 
-            self._client = googleapiclient.discovery.build(STORAGE_SERVICE_NAME, STORAGE_SERVICE_VERSION, credentials=credentials)
+            self._client = googleapiclient.discovery.build(
+                STORAGE_SERVICE_NAME, STORAGE_SERVICE_VERSION, credentials=credentials
+            )
 
         except Exception as e:
             err = self._get_error_message_from_exception(e)
-            return action_result.set_status(phantom.APP_ERROR, f"Could not create google api client: {err}")
+            return action_result.set_status(
+                phantom.APP_ERROR, f"Could not create google api client: {err}"
+            )
 
         return phantom.APP_SUCCESS
 
@@ -123,11 +134,21 @@ class GCloudStorageConnector(BaseConnector):
             error_code = str(json.loads(e.content)["error"]["code"])
             error_reason = e._get_reason()
 
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Google API HTTP Error: {error_code}. {error_reason} "), None)
+            return RetVal(
+                action_result.set_status(
+                    phantom.APP_ERROR, f"Google API HTTP Error: {error_code}. {error_reason} "
+                ),
+                None,
+            )
         except errors.Error as e:
             error_reason = self._get_error_message_from_exception(e)
 
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Google API Request Error. {error_reason}"), None)
+            return RetVal(
+                action_result.set_status(
+                    phantom.APP_ERROR, f"Google API Request Error. {error_reason}"
+                ),
+                None,
+            )
 
         return phantom.APP_SUCCESS, response
 
@@ -230,7 +251,9 @@ class GCloudStorageConnector(BaseConnector):
                     if progress:
                         self.save_progress(f"File Download: {progress.progress() * 100}")
             try:
-                vault_ret = Vault.add_attachment(file_path, self.get_container_id(), os.path.basename(object))
+                vault_ret = Vault.add_attachment(
+                    file_path, self.get_container_id(), os.path.basename(object)
+                )
                 if not vault_ret.get("succeeded"):
                     raise Exception
                 response["vault_id"] = vault_ret[phantom.APP_JSON_HASH]
@@ -238,7 +261,9 @@ class GCloudStorageConnector(BaseConnector):
                 action_result.set_summary({"created_vault_id": response["vault_id"]})
             except Exception as e:
                 err = self._get_error_message_from_exception(e)
-                ret_val = action_result.set_status(phantom.APP_ERROR, f"Could not add file to vault. {err}")
+                ret_val = action_result.set_status(
+                    phantom.APP_ERROR, f"Could not add file to vault. {err}"
+                )
 
         if phantom.is_fail(ret_val):
             return ret_val
@@ -263,7 +288,9 @@ class GCloudStorageConnector(BaseConnector):
         try:
             self.debug_print("Rules.vault_info start")
             success, message, vault_info = Rules.vault_info(vault_id=vault_id)
-            self.debug_print(f"Rules.vault_info results: success: {success}, message: {message}, info: {vault_info}")
+            self.debug_print(
+                f"Rules.vault_info results: success: {success}, message: {message}, info: {vault_info}"
+            )
         except requests.exceptions.HTTPError:
             error_message = f"Invalid Vault ID: {vault_id}"
             return action_result.set_status(phantom.APP_ERROR, error_message)
@@ -276,7 +303,9 @@ class GCloudStorageConnector(BaseConnector):
             file_info = vault_info[0]
         except Exception as e:
             err = self._get_error_message_from_exception(e)
-            return action_result.set_status(phantom.APP_ERROR, f"Error occurred while getting 'File Info'. {err}")
+            return action_result.set_status(
+                phantom.APP_ERROR, f"Error occurred while getting 'File Info'. {err}"
+            )
 
         file_path = file_info["path"]
         mime = magic.Magic(mime=True)
@@ -286,7 +315,9 @@ class GCloudStorageConnector(BaseConnector):
         file = MediaFileUpload(file_path, mimetype=file_mime_type)
 
         if not file_path:
-            return action_result.set_status(phantom.APP_ERROR, "Could not find given vault ID in vault")
+            return action_result.set_status(
+                phantom.APP_ERROR, "Could not find given vault ID in vault"
+            )
 
         if path:
             target_path = os.path.join(path, file_info["name"])
@@ -437,7 +468,9 @@ def main():
     argparser.add_argument("input_test_json", help="Input Test JSON file")
     argparser.add_argument("-u", "--username", help="username", required=False)
     argparser.add_argument("-p", "--password", help="password", required=False)
-    argparser.add_argument("-v", "--verify", action="store_true", help="verify", required=False, default=False)
+    argparser.add_argument(
+        "-v", "--verify", action="store_true", help="verify", required=False, default=False
+    )
 
     args = argparser.parse_args()
     session_id = None
