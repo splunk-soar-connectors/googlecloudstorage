@@ -981,11 +981,13 @@
         "wheel": [
             {
                 "module": "cffi",
-                "input_file": "wheels/py39/cffi-2.0.0-cp39-cp39-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl"
+                "input_file": "wheels/py39/cffi-2.0.0-cp39-cp39-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+                "input_file_aarch64": "wheels/py39/cffi-2.0.0-cp39-cp39-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl"
             },
             {
                 "module": "cryptography",
-                "input_file": "wheels/py39/cryptography-50.0.2-cp39-abi3-manylinux_2_28_x86_64.whl"
+                "input_file": "wheels/py39/cryptography-50.0.2-cp39-abi3-manylinux_2_28_x86_64.whl",
+                "input_file_aarch64": "wheels/py39/cryptography-50.0.2-cp39-abi3-manylinux_2_28_aarch64.whl"
             },
             {
                 "module": "google_api_core",
@@ -1017,7 +1019,8 @@
             },
             {
                 "module": "protobuf",
-                "input_file": "wheels/py39/protobuf-3.19.5-cp39-cp39-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl"
+                "input_file": "wheels/py39/protobuf-3.19.5-cp39-cp39-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+                "input_file_aarch64": "wheels/py39/protobuf-3.19.5-cp39-cp39-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl"
             },
             {
                 "module": "pyasn1",
@@ -1053,11 +1056,13 @@
         "wheel": [
             {
                 "module": "cffi",
-                "input_file": "wheels/py313/cffi-2.1.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl"
+                "input_file": "wheels/py313/cffi-2.1.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+                "input_file_aarch64": "wheels/py313/cffi-2.1.1-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl"
             },
             {
                 "module": "cryptography",
-                "input_file": "wheels/py3/cryptography-50.0.2-cp311-abi3-manylinux_2_28_x86_64.whl"
+                "input_file": "wheels/py3/cryptography-50.0.2-cp311-abi3-manylinux_2_28_x86_64.whl",
+                "input_file_aarch64": "wheels/py3/cryptography-50.0.2-cp311-abi3-manylinux_2_28_aarch64.whl"
             },
             {
                 "module": "google_api_core",
