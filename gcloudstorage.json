@@ -995,7 +995,7 @@
             },
             {
                 "module": "google_api_python_client",
-                "input_file": "wheels/shared/google_api_python_client-2.28.0-py2.py3-none-any.whl"
+                "input_file": "wheels/py3/google_api_python_client-2.179.0-py3-none-any.whl"
             },
             {
                 "module": "google_auth",
@@ -1070,7 +1070,7 @@
             },
             {
                 "module": "google_api_python_client",
-                "input_file": "wheels/shared/google_api_python_client-2.28.0-py2.py3-none-any.whl"
+                "input_file": "wheels/py3/google_api_python_client-2.179.0-py3-none-any.whl"
             },
             {
                 "module": "google_auth",
