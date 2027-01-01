@@ -16,8 +16,8 @@
             "name": "Daniel Federschmidt"
         }
     ],
-    "app_version": "1.2.0",
-    "utctime_updated": "2026-12-30T05:25:36.409649Z",
+    "app_version": "1.2.1",
+    "utctime_updated": "2027-01-01T05:12:06.705925Z",
     "package_name": "phantom_gcloudstorage",
     "main_module": "gcloudstorage_connector.py",
     "min_phantom_version": "5.3.5",
