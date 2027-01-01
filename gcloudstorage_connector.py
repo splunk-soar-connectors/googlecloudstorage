@@ -56,7 +56,7 @@ class GCloudStorageConnector(BaseConnector):
                     ), None
 
                 parameter = int(parameter)
-            except:
+            except BaseException:
                 return action_result.set_status(
                     phantom.APP_ERROR, consts.VALID_INTEGER_MESSAGE.format(key=key)
                 ), None
@@ -85,7 +85,7 @@ class GCloudStorageConnector(BaseConnector):
             else:
                 error_code = consts.ERROR_CODE_MESSAGE
                 error_message = consts.ERROR_MESSAGE_UNAVAILABLE
-        except:
+        except BaseException:
             error_code = consts.ERROR_CODE_MESSAGE
             error_message = consts.ERROR_MESSAGE_UNAVAILABLE
 
@@ -94,7 +94,7 @@ class GCloudStorageConnector(BaseConnector):
                 error_text = f"Error Message: {error_message}"
             else:
                 error_text = f"Error Code: {error_code}. Error Message: {error_message}"
-        except:
+        except BaseException:
             self.debug_print(consts.PARSE_ERROR_MESSAGE)
             error_text = consts.PARSE_ERROR_MESSAGE
 
